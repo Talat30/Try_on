@@ -1,0 +1,66 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virtual Try-On — Face Accessories</title>
+  <link rel="stylesheet" href="{% static 'face/css/style.css' %}">
+  <!-- MediaPipe FaceMesh (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>TryOn 🕶️🎩✨</h1>
+        <p>Live webcam try-on</p>
+      </div>
+
+      <div class="selector">
+        <h3>Accessories</h3>
+        <div class="grid">
+          <button class="acc-btn active" data-acc="glasses">
+            <div class="thumb">🕶️</div>
+            Glasses
+          </button>
+          <button class="acc-btn" data-acc="hat">
+            <div class="thumb">🎩</div>
+            Hat
+          </button>
+          <button class="acc-btn" data-acc="earrings">
+            <div class="thumb">✨</div>
+            Earrings
+          </button>
+          <button class="acc-btn" data-acc="none">
+            <div class="thumb">✖️</div>
+            None
+          </button>
+        </div>
+      </div>
+
+      <div class="note">
+        <p>Allow camera access. Works best on desktop/laptop. Move your head — accessories follow!</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="stage">
+        <video id="video" autoplay playsinline style="display:none;"></video>
+        <canvas id="output"></canvas>
+        <div class="controls">
+          <label class="switch">
+            <input id="mirror" type="checkbox" checked>
+            <span>Mirror</span>
+          </label>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="{% static 'face/js/main.js' %}"></script>
+</body>
+</html>
